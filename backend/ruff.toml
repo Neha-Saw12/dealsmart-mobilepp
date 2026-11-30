@@ -1,0 +1,15 @@
+# Backend lint (added in the security & production-readiness phase). Run: .venv/bin/ruff check app scripts tests alembic
+line-length = 190
+target-version = "py313"
+extend-exclude = ["venv", ".venv", "var"]
+
+[lint]
+select = ["E", "F", "W", "B"]
+# B008: FastAPI's Depends()/Query() defaults are the framework idiom. B904: HTTP error re-raises intentionally hide internals.
+ignore = ["B008", "B904"]
+
+[lint.per-file-ignores]
+# pytest fixtures are imported into test modules by name (F811/F401); B017 tests assert DB trigger exceptions.
+"tests/*" = ["F811", "F401", "B017"]
+"alembic/versions/*" = ["E501", "W291"]
+"alembic/env.py" = ["E402"]   # models must be imported after the path / config setup

@@ -1,0 +1,7 @@
+# Copy to android/key.properties (git-ignored) on the release machine / CI. Create the upload key with:
+#   keytool -genkeypair -v -keystore ~/keys/dealsmart-upload.jks -keyalg RSA -keysize 4096 -validity 9125 -alias upload
+# Keep the keystore and passwords in the company password manager / CI secret store, never in this repository.
+storeFile=/absolute/path/to/dealsmart-upload.jks
+storePassword=
+keyAlias=upload
+keyPassword=

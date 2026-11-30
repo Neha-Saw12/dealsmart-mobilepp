@@ -1,0 +1,5 @@
+# Development / CI tooling only (not installed in production images)
+-r requirements.txt
+ruff==0.17.0
+pip-audit
+PyYAML==6.0.3
